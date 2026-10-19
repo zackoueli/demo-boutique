@@ -22,6 +22,8 @@ export interface Product {
   images?: string[]; // galerie multi-photos
   materials?: string;
   careInstructions?: string;
+  /** Couleur envoyée à Google Shopping (ex. « Or/Argent »). Vide : déduite des options de personnalisation */
+  color?: string;
   stock: number;
   featured: boolean;
   customizationFields?: CustomizationField[];

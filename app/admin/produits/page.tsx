@@ -19,7 +19,7 @@ const EMPTY_FORM = {
   subCategory: "",
   stock: "", featured: false,
   imageUrl: "", images: "",
-  materials: "", careInstructions: "",
+  materials: "", careInstructions: "", color: "",
 };
 
 const EMPTY_CUSTOM_FIELD: Omit<CustomizationField, "id"> = {
@@ -224,7 +224,7 @@ export default function AdminProduitsPage() {
       category: p.category, subCategory: p.subCategory ?? "",
       stock: String(p.stock), featured: p.featured,
       imageUrl: p.imageUrl, images: (p.images ?? []).join("\n"),
-      materials: p.materials ?? "", careInstructions: p.careInstructions ?? "",
+      materials: p.materials ?? "", careInstructions: p.careInstructions ?? "", color: p.color ?? "",
     });
     setCustomFields(p.customizationFields ?? []);
     setRelatedIds(p.relatedProductIds ?? []);
@@ -259,6 +259,7 @@ export default function AdminProduitsPage() {
         images: extraImages.length ? extraImages : [],
         materials: form.materials || "",
         careInstructions: form.careInstructions || "",
+        color: form.color.trim(),
         customizationFields: customFields
           .filter((f) => f.label.trim())
           .map((f) => ({ ...f, options: (f.options ?? []).filter(Boolean) })),
@@ -643,6 +644,15 @@ export default function AdminProduitsPage() {
                   rows={2}
                   placeholder="Ex : Résine ArtResin, argent 925, fleurs séchées"
                   className={inputCls + " resize-none"}
+                />
+              </FormField>
+
+              <FormField label="Couleur (Google Shopping)">
+                <input
+                  value={form.color}
+                  onChange={(e) => setForm((f) => ({ ...f, color: e.target.value }))}
+                  placeholder="Ex : Blanc, Or/Argent. Vide : déduite des options « Couleur »"
+                  className={inputCls}
                 />
               </FormField>
 

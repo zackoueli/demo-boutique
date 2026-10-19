@@ -1,6 +1,7 @@
 import { queryCollection } from "@/lib/firestore-rest";
 import { getAllProducts } from "@/lib/products-server";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import type { Product } from "@/lib/types";
 
 /* Flux produit Google Merchant Center (RSS 2.0, espace de noms g:).
    Merchant Center le relit chaque jour : prix, stock et photos restent alignés sur Firestore.
@@ -9,7 +10,30 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 // Catégorie Google « Vêtements et accessoires > Bijoux », réservée aux catégories de la boutique qui sont des bijoux.
 // Pour les autres (objets déco, porte-clefs), Google choisit lui-même la catégorie.
 const GOOGLE_JEWELRY_CATEGORY = "188";
-const JEWELRY_CATEGORIES = new Set(["bijoux-memoriels", "bijoux-fantaisie", "medailles-animaux"]);
+const JEWELRY_CATEGORIES = new Set(["bijoux-memoriels", "bijoux-fantaisie"]);
+// « Animaux et articles pour animaux de compagnie > … > Médailles pour animaux de compagnie »
+const GOOGLE_PET_TAG_CATEGORY = "5093";
+
+/** Couleur pour Google : celle saisie dans l'admin, sinon déduite de l'option « Couleur » / « Métal » de la personnalisation */
+function productColor(p: Product): string | undefined {
+  if (p.color?.trim()) return p.color.trim();
+
+  const field = p.customizationFields?.find(
+    (f) => f.type !== "text" && /^couleur|m[ée]tal/i.test(f.label.trim()) && f.options?.length,
+  );
+  if (field) {
+    // « Acier inoxydable couleur or:2 » → « Or »
+    const colors = [...new Set(field.options!.map((o) =>
+      o.split(":")[0].replace(/acier( inoxydable)?|couleur/gi, "").trim().toLowerCase(),
+    ).filter(Boolean))];
+    // Google accepte au plus 3 couleurs ; au-delà, ou pour des mélanges (« rose et blanc »), le bijou est multicolore
+    if (colors.length > 3 || colors.some((c) => c.includes(" et "))) return "Multicolore";
+    return colors.map((c) => c.charAt(0).toUpperCase() + c.slice(1)).join("/");
+  }
+
+  if (p.materials && /argent/i.test(p.materials)) return "Argent";
+  return undefined;
+}
 
 function escapeXml(value: string): string {
   return value
@@ -75,6 +99,10 @@ export async function GET() {
         // Créations artisanales : pas de code-barres (GTIN) ni de référence fabricant
         tag("g:identifier_exists", "no"),
         JEWELRY_CATEGORIES.has(p.category) ? tag("g:google_product_category", GOOGLE_JEWELRY_CATEGORY) : "",
+        p.category === "medailles-animaux" ? tag("g:google_product_category", GOOGLE_PET_TAG_CATEGORY) : "",
+        // Obligatoires pour les bijoux (catégorie « Vêtements et accessoires »)
+        JEWELRY_CATEGORIES.has(p.category) ? tag("g:gender", "unisex") + tag("g:age_group", "adult") : "",
+        tag("g:color", productColor(p)),
         tag("g:product_type", productType),
         "</item>",
       ].join("");
