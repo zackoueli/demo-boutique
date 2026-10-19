@@ -112,7 +112,7 @@ export default function AdminAvis() {
   const featuredCount = reviews.filter((r) => r.featured).length;
   const avgAll = reviews.length
     ? (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1)
-    : "—";
+    : "-";
 
   return (
     <div className="p-4 md:p-8">

@@ -29,7 +29,7 @@ export default function AProposPage() {
           </FadeIn>
           <FadeIn delay={200}>
             <p className="text-lg max-w-xl leading-relaxed" style={{ color: "#c8b49a" }}>
-              Maman de trois enfants, femme de militaire, artisane du cœur —
+              Maman de trois enfants, femme de militaire, artisane du cœur :
               je façonne en Bretagne des bijoux en résine qui gardent vos plus belles histoires vivantes pour toujours.
             </p>
           </FadeIn>
@@ -53,7 +53,7 @@ export default function AProposPage() {
                 L&apos;histoire commence<br />avec trois maternités
               </h2>
               <p>
-                Je m&apos;appelle Anaïs. Chacune de mes grossesses a été une transformation — pas seulement physique,
+                Je m&apos;appelle Anaïs. Chacune de mes grossesses a été une transformation, pas seulement physique,
                 mais profondément intérieure. Ces instants que l&apos;on voudrait retenir pour toujours :
                 les premières heures, le regard d&apos;un nouveau-né, la douceur du lait maternel, les petites mains
                 qui s&apos;agrippent.
@@ -65,7 +65,7 @@ export default function AProposPage() {
               <p>
                 C&apos;est lors de ma troisième maternité que j&apos;ai découvert la résine. Sa capacité à figer le
                 vivant m&apos;a immédiatement frappée : une mèche de cheveux, une goutte de lait, une fleur cueillie
-                un matin de printemps — préservées pour toujours dans quelque chose de solide, de beau, d&apos;intemporel.
+                un matin de printemps, préservées pour toujours dans quelque chose de solide, de beau, d&apos;intemporel.
               </p>
               <p>
                 J&apos;ai commencé à créer pour moi. Puis pour des amies. Puis pour des femmes qui me confiaient
@@ -83,7 +83,7 @@ export default function AProposPage() {
                   Je ne fabrique pas des bijoux.
                   Je préserve des émotions.
                 </p>
-                <p className="mt-6 text-sm font-medium" style={{ color: "#c0826a" }}>— Anaïs</p>
+                <p className="mt-6 text-sm font-medium" style={{ color: "#c0826a" }}>Anaïs</p>
               </div>
 
               {/* Petits badges flottants */}
@@ -208,7 +208,7 @@ export default function AProposPage() {
                   <p className="text-xs uppercase tracking-widest font-medium mb-2" style={{ color: "#c0826a" }}>Mémoriel</p>
                   <h3 className="font-serif text-lg font-semibold mb-2 text-white">Résine ArtResin + HALS</h3>
                   <p className="text-sm leading-relaxed" style={{ color: "#c8b49a" }}>
-                    Enrichie d&apos;un agent anti-jaunissement premium <strong className="text-white">HALS</strong> —
+                    Enrichie d&apos;un agent anti-jaunissement premium <strong className="text-white">HALS</strong>,
                     le meilleur sur le marché. Un blanc qui tient. Une durabilité exceptionnelle.
                   </p>
                 </div>
@@ -230,7 +230,7 @@ export default function AProposPage() {
                   <h3 className="font-serif text-lg font-semibold mb-2" style={{ color: "#3d2b1f" }}>Jamais de résine UV</h3>
                   <p className="text-sm leading-relaxed" style={{ color: "#8a6858" }}>
                     Elle jaunit systématiquement au bout de quelque temps. Vos souvenirs méritent mieux.
-                    Pas chez moi — jamais.
+                    Pas chez moi. Jamais.
                   </p>
                 </div>
               </div>
@@ -255,7 +255,7 @@ export default function AProposPage() {
               et d&apos;émotions, façonnée avec soin en Bretagne pour offrir des créations uniques et personnalisées
               aux personnes qui me font confiance. »
             </p>
-            <p className="text-sm font-medium" style={{ color: "#c0826a" }}>— Anaïs, fondatrice d&apos;Histoire Éternelle</p>
+            <p className="text-sm font-medium" style={{ color: "#c0826a" }}>Anaïs, fondatrice d&apos;Histoire Éternelle</p>
           </FadeIn>
         </div>
       </section>

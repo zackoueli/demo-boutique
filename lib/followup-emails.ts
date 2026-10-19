@@ -48,7 +48,7 @@ function layout(opts: { heading: string; body: string; footer: string }): string
         <tr><td style="background:#3d2b1f;padding:24px 40px;text-align:center;">
           <p style="margin:0;color:#c8b49a;font-size:12px;line-height:1.7;">
             ${opts.footer}<br>
-            <span style="color:#8b7060;">© ${new Date().getFullYear()} — ${escapeHtml(SITE_NAME)}</span>
+            <span style="color:#8b7060;">© ${new Date().getFullYear()} ${escapeHtml(SITE_NAME)}</span>
           </p>
         </td></tr>
       </table>

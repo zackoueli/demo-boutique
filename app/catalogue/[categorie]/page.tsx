@@ -26,7 +26,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     return { title: "Catégorie introuvable" };
   }
 
-  const title = `${category.label} — Créations artisanales en résine · L'Atelier d'Anaïs`;
+  const title = `${category.label} : créations artisanales en résine · L'Atelier d'Anaïs`;
   const description = category.description
     ? category.description.length > 155 ? `${category.description.slice(0, 155)}…` : category.description
     : `Découvrez notre collection de ${category.label.toLowerCase()} : bijoux mémoriels façonnés à la main dans notre atelier en Bretagne.`;

@@ -23,7 +23,7 @@ export default function MentionsLegalesPage() {
           <p>Le site <strong className="text-brown">histoire-eternelle-l-atelier.fr</strong> est édité par :</p>
           <div className="bg-sand rounded-2xl p-5 space-y-1 text-brown-mid">
             <p><strong>Histoire Eternelle - L&apos;Atelier d&apos;Anaïs</strong></p>
-            <p>Forme juridique : [À compléter — ex : Auto-entrepreneur / SASU]</p>
+            <p>Forme juridique : [À compléter, ex : Auto-entrepreneur / SASU]</p>
             <p>SIRET : [À compléter]</p>
             <p>Adresse : [À compléter]</p>
             <p>Email : <a href="mailto:histoireeternelle.latelier@gmail.com" className="text-terracotta hover:underline">histoireeternelle.latelier@gmail.com</a></p>

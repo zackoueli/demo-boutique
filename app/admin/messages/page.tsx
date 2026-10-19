@@ -90,7 +90,7 @@ export default function AdminMessagesPage() {
       <div className="mb-4 md:mb-6">
         <h1 className="font-serif text-2xl font-semibold text-brown">Messages</h1>
         <p className="text-sm text-brown-light mt-1">
-          Formulaire de contact et messagerie — tous vos échanges clients au même endroit
+          Formulaire de contact et messagerie : tous vos échanges clients au même endroit
         </p>
       </div>
 

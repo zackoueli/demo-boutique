@@ -399,7 +399,7 @@ export default function ProductClient({ product: initialProduct }: { product: Pr
               >
                 {added
                   ? <><CheckCircle size={18} /> Ajouté au panier !</>
-                  : <><ShoppingBag size={18} /> Ajouter au panier — {formatPrice(unitPrice * qty)}</>}
+                  : <><ShoppingBag size={18} /> Ajouter au panier · {formatPrice(unitPrice * qty)}</>}
               </button>
             )}
 

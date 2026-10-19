@@ -23,7 +23,7 @@ const DEFAULT_CONTENT: UniversContent = {
     {
       title: "Pourquoi ces bijoux",
       body:
-        "Je crée des pièces uniques, pensées pour durer et pour raconter une histoire — la vôtre.",
+        "Je crée des pièces uniques, pensées pour durer et pour raconter une histoire : la vôtre.",
     },
   ],
   materials: ["Résine", "Argent", "Métaux nobles"],
@@ -43,7 +43,7 @@ export const UNIVERS_CONTENT: Record<string, UniversContent> = {
       {
         title: "Pourquoi un bijou mémoriel ?",
         body:
-          "Ces bijoux gardent vivant un souvenir précieux — une naissance, un être cher, un moment qui compte — pour le porter au quotidien, près de soi. Chaque pièce est unique, à l'image du souvenir qu'elle contient.",
+          "Ces bijoux gardent vivant un souvenir précieux (une naissance, un être cher, un moment qui compte) pour le porter au quotidien, près de soi. Chaque pièce est unique, à l'image du souvenir qu'elle contient.",
       },
       {
         title: "Comment ça se passe ?",

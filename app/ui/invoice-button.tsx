@@ -276,7 +276,7 @@ export default function InvoiceButton({ order, variant = "default", className }:
       doc.setFont("helvetica", "normal");
       doc.setFontSize(7);
       doc.setTextColor(200, 180, 154);
-      doc.text(`${SELLER.address} — ${SELLER.postalCity}  ·  SIRET : ${SELLER.siret}  ·  ${SELLER.email}`, W / 2, footerY + 12, { align: "center" });
+      doc.text(`${SELLER.address}, ${SELLER.postalCity}  ·  SIRET : ${SELLER.siret}  ·  ${SELLER.email}`, W / 2, footerY + 12, { align: "center" });
       doc.text("Merci pour votre confiance !", W / 2, footerY + 17, { align: "center" });
 
       doc.save(`facture-${order.id}.pdf`);

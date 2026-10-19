@@ -141,7 +141,7 @@ function buildHtml(d: ConfirmationPayload): string {
         <tr><td style="background:#3d2b1f;padding:24px 40px;text-align:center;">
           <p style="margin:0;color:#c8b49a;font-size:12px;line-height:1.6;">
             Vous avez une question ? Répondez à cet email ou contactez-nous via votre espace client.<br>
-            <span style="color:#8b7060;">© ${new Date().getFullYear()} — Histoire Eternelle - L&apos;Atelier d&apos;Anaïs</span>
+            <span style="color:#8b7060;">© ${new Date().getFullYear()} Histoire Eternelle - L&apos;Atelier d&apos;Anaïs</span>
           </p>
         </td></tr>
 
@@ -164,7 +164,7 @@ function buildOwnerHtml(d: ConfirmationPayload): string {
   }).join("");
 
   const delivery = d.shipping.type === "relay"
-    ? `Point relais : ${escapeHtml(d.shipping.relayPoint?.name ?? "")} — ${escapeHtml(d.shipping.address)}, ${escapeHtml(d.shipping.postalCode)} ${escapeHtml(d.shipping.city)} (${escapeHtml(d.shipping.carrier ?? "")})`
+    ? `Point relais : ${escapeHtml(d.shipping.relayPoint?.name ?? "")}, ${escapeHtml(d.shipping.address)}, ${escapeHtml(d.shipping.postalCode)} ${escapeHtml(d.shipping.city)} (${escapeHtml(d.shipping.carrier ?? "")})`
     : `Domicile : ${escapeHtml(d.shipping.fullName)}, ${escapeHtml(d.shipping.address)}, ${escapeHtml(d.shipping.postalCode)} ${escapeHtml(d.shipping.city)}`;
 
   return `<!DOCTYPE html>
@@ -179,7 +179,7 @@ function buildOwnerHtml(d: ConfirmationPayload): string {
           <p style="margin:8px 0 0;color:#fde8df;font-size:13px;">Réf. <strong>${escapeHtml(d.orderId)}</strong></p>
         </td></tr>
         <tr><td style="padding:28px 40px;">
-          <p style="margin:0 0 8px;color:#3d2b1f;font-size:14px;"><strong>Client :</strong> ${escapeHtml(d.shipping.fullName)} — ${escapeHtml(d.userEmail)}</p>
+          <p style="margin:0 0 8px;color:#3d2b1f;font-size:14px;"><strong>Client :</strong> ${escapeHtml(d.shipping.fullName)} (${escapeHtml(d.userEmail)})</p>
           <p style="margin:0 0 20px;color:#3d2b1f;font-size:14px;"><strong>Livraison :</strong> ${delivery}</p>
           <table width="100%" cellpadding="0" cellspacing="0">
             ${itemsLines}

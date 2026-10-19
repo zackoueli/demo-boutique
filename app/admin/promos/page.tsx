@@ -161,7 +161,7 @@ export default function AdminPromosPage() {
                   placeholder={form.type === "percent" ? "10" : "5.00"} required className={inputCls} />
               </div>
               <div>
-                <label className="block text-sm font-medium text-brown-mid mb-1.5">Commande minimum (€) <span className="text-brown-light font-normal">— optionnel</span></label>
+                <label className="block text-sm font-medium text-brown-mid mb-1.5">Commande minimum (€) <span className="text-brown-light font-normal">(optionnel)</span></label>
                 <input type="number" step="1" min="0" value={form.minOrder} onChange={(e) => setForm((f) => ({ ...f, minOrder: e.target.value }))}
                   placeholder="0" className={inputCls} />
               </div>

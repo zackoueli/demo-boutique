@@ -58,7 +58,7 @@ export async function generateMetadata(
   }
 
   const content = getUniversContent(category.key);
-  const title = `${category.label} — Comment sont fabriqués nos bijoux`;
+  const title = `${category.label} : comment sont fabriqués nos bijoux`;
   const description = content.intro.slice(0, 155);
 
   return {

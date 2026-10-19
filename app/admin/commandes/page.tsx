@@ -104,12 +104,12 @@ export default function AdminCommandesPage() {
       })
         .then((res) => {
           if (res.ok) {
-            setStatusToast(`Statut mis à jour — email envoyé à ${order.userEmail}`);
+            setStatusToast(`Statut mis à jour, email envoyé à ${order.userEmail}`);
           } else {
-            setStatusToast("Statut mis à jour — l'email n'a pas pu être envoyé");
+            setStatusToast("Statut mis à jour, mais l'email n'a pas pu être envoyé");
           }
         })
-        .catch(() => setStatusToast("Statut mis à jour — erreur réseau, email non envoyé"));
+        .catch(() => setStatusToast("Statut mis à jour, mais erreur réseau : email non envoyé"));
 
       setTimeout(() => setStatusToast(null), 4000);
     }
@@ -180,7 +180,7 @@ export default function AdminCommandesPage() {
 
   function formatDate(createdAt: unknown) {
     const ts = createdAt as { seconds: number } | null;
-    if (!ts?.seconds) return "—";
+    if (!ts?.seconds) return "-";
     return new Date(ts.seconds * 1000).toLocaleDateString("fr-FR", {
       day: "2-digit", month: "short", year: "numeric",
     });

@@ -318,7 +318,7 @@ export default function HomeClient({
               </h2>
               <p className="leading-relaxed text-base" style={{ color: "#8a6858" }}>
                 Maman de trois enfants, femme de militaire, je sais ce que c&apos;est que de
-                vivre dans l&apos;impermanence — de tenir des instants qui filent trop vite.
+                vivre dans l&apos;impermanence, de tenir des instants qui filent trop vite.
                 C&apos;est cette douleur douce qui m&apos;a amenée à la résine.
               </p>
               <p className="leading-relaxed text-base" style={{ color: "#8a6858" }}>
@@ -371,7 +371,7 @@ export default function HomeClient({
                 Parlons de votre projet
               </h2>
               <p className="max-w-sm mx-auto leading-relaxed mb-10" style={{ color: "#c8b49a" }}>
-                Un souvenir à préserver ? Une idée ? Écrivez-moi —
+                Un souvenir à préserver ? Une idée ? Écrivez-moi :
                 chaque conversation commence par un échange humain, jamais une transaction.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -454,8 +454,8 @@ function MemorialCard({ categories }: { categories: Category[] }) {
             <em className="not-italic" style={{ color: "#c0826a" }}>mémoriels</em>
           </h2>
           <p className="text-sm leading-relaxed" style={{ color: "#c8b49a", maxWidth: "26ch" }}>
-            Je transforme vos souvenirs les plus précieux — lait maternel, mèches de cheveux,
-            fleurs séchées — en un bijou unique à porter près du cœur.
+            Je transforme vos souvenirs les plus précieux (lait maternel, mèches de cheveux,
+            fleurs séchées) en un bijou unique à porter près du cœur.
           </p>
 
           {/* Tags inclusions */}
@@ -573,7 +573,7 @@ function CoupsDeCoeur({ products }: { products: Product[] }) {
             </div>
             <div className="pt-3 pb-1">
               <p className="font-serif font-semibold text-sm truncate" style={{ color: "#3d2b1f" }}>{p.name}</p>
-              <p className="text-sm font-medium mt-1" style={{ color: "#3d2b1f" }}>{p.price ? (p.price / 100).toFixed(2) : "—"} €</p>
+              <p className="text-sm font-medium mt-1" style={{ color: "#3d2b1f" }}>{p.price ? (p.price / 100).toFixed(2) : "-"} €</p>
               <p className="text-xs mt-0.5" style={{ color: "#b09080" }}>Pièce unique · Fait main</p>
             </div>
           </Link>

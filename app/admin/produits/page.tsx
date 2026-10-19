@@ -140,9 +140,9 @@ export default function AdminProduitsPage() {
       console.error("Upload failed:", err);
       const msg = err instanceof Error ? err.message : "";
       if (msg === "timeout") {
-        setUploadError("Upload trop lent — essayez avec une image plus petite ou une meilleure connexion.");
+        setUploadError("Upload trop lent : essayez avec une image plus petite ou une meilleure connexion.");
       } else if (msg.includes("unauthorized") || msg.includes("permission")) {
-        setUploadError("Accès refusé — vérifiez que vous êtes bien connecté.");
+        setUploadError("Accès refusé : vérifiez que vous êtes bien connecté.");
       } else if (msg.includes("canceled")) {
         setUploadError("Upload annulé.");
       } else {
@@ -378,7 +378,7 @@ export default function AdminProduitsPage() {
                         {p.customizationFields!.length} champ{p.customizationFields!.length > 1 ? "s" : ""}
                       </span>
                     ) : (
-                      <span className="text-brown-light text-xs">—</span>
+                      <span className="text-brown-light text-xs">-</span>
                     )}
                   </td>
                   <td className="px-4 py-3">
@@ -612,7 +612,7 @@ export default function AdminProduitsPage() {
                   className={inputCls}
                   required
                 >
-                  <option value="">— Choisir une catégorie —</option>
+                  <option value="">Choisir une catégorie</option>
                   {categories.map((cat) => (
                     <option key={cat.key} value={cat.key}>{cat.label}</option>
                   ))}
@@ -628,7 +628,7 @@ export default function AdminProduitsPage() {
                       onChange={(e) => setForm((f) => ({ ...f, subCategory: e.target.value }))}
                       className={inputCls}
                     >
-                      <option value="">— Aucune sous-catégorie —</option>
+                      <option value="">Aucune sous-catégorie</option>
                       {cat.subCategories.map((sub) => (
                         <option key={sub.key} value={sub.key}>{sub.label}</option>
                       ))}
@@ -699,7 +699,7 @@ export default function AdminProduitsPage() {
                     onChange={(e) => { const id = e.target.value; if (id) setRelatedIds((prev) => [...prev, id]); }}
                     className={inputCls}
                   >
-                    <option value="">— Ajouter un produit —</option>
+                    <option value="">Ajouter un produit</option>
                     {products
                       .filter((p) => p.id !== editing?.id && !relatedIds.includes(p.id))
                       .map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
@@ -812,7 +812,7 @@ export default function AdminProduitsPage() {
                               className={inputCls + " resize-none text-xs py-2"}
                             />
                             <p className="text-xs text-brown-light mt-1">
-                              Pour ajouter un supplément : <span className="font-mono">NomOption:prix</span> — ex. <span className="font-mono">Or:10</span> = +10,00 €
+                              Pour ajouter un supplément : <span className="font-mono">NomOption:prix</span>, ex. <span className="font-mono">Or:10</span> = +10,00 €
                             </p>
                           </div>
                         )}

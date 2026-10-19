@@ -877,7 +877,7 @@ function StripePaymentForm({ onSuccess, onError, finalTotal, orderId }: {
         {paying ? "Paiement en cours…" : `Payer ${formatPrice(finalTotal)}`}
       </button>
       <p className="text-xs text-center text-brown-light flex items-center justify-center gap-1">
-        <Lock size={10} /> Paiement sécurisé par Stripe — vos données bancaires ne nous sont jamais transmises
+        <Lock size={10} /> Paiement sécurisé par Stripe : vos données bancaires ne nous sont jamais transmises
       </p>
     </form>
   );
