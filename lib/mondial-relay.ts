@@ -77,6 +77,8 @@ export async function createShipmentAtMondialRelay(payload: CreateShipmentPayloa
   const country = recipient.country ?? "FR";
   const relayLocation = `${relayCountry ?? country}-${relayPointId}`;
 
+  // REL : colis déposé en point relais par la boutique (CCC = enlèvement chez le marchand,
+  // refusé avec « Nous n'avons pas pu obtenir un prix pour cet envoi »).
   const requestXml = `<?xml version="1.0" encoding="utf-8"?>
 <ShipmentCreationRequest xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.example.org/Request">
   <Context>
@@ -95,7 +97,7 @@ export async function createShipmentAtMondialRelay(payload: CreateShipmentPayloa
       <OrderNo>${xmlEscape(orderId.slice(0, 15))}</OrderNo>
       <ParcelCount>1</ParcelCount>
       <DeliveryMode Mode="24R" Location="${xmlEscape(relayLocation)}" />
-      <CollectionMode Mode="CCC" Location="" />
+      <CollectionMode Mode="REL" />
       <Parcels>
         <Parcel>
           <Weight Value="${weightGrams}" Unit="gr" />
@@ -137,14 +139,24 @@ export async function createShipmentAtMondialRelay(payload: CreateShipmentPayloa
 
   const xml = await res.text();
 
-  const statusCode = extractAttr(xml, "Status", "Code");
-  const statusMessage = extractAttr(xml, "Status", "Message");
-  if (statusCode && statusCode !== "0") {
-    throw new Error(`Mondial Relay a refusé la création (code ${statusCode}): ${xmlUnescape(statusMessage) || "raison inconnue"}`);
-  }
+  // La réponse peut contenir plusieurs statuts, dont de simples avertissements : c'est
+  // l'absence de numéro d'expédition qui signale un échec.
+  const details = [...xml.matchAll(/<Status\s[^>]*>/g)]
+    .map(([tag]) => ({
+      code: extractAttr(tag, "Status", "Code"),
+      message: xmlUnescape(extractAttr(tag, "Status", "Message")),
+    }))
+    .filter((s) => s.code && s.code !== "0")
+    .map((s) => `code ${s.code} : ${s.message || "raison inconnue"}`)
+    .join(" | ");
 
   const expeditionNumber = extractAttr(xml, "Shipment", "ShipmentNumber");
   const labelUrl = xmlUnescape(extractTag(xml, "Output"));
+
+  if (!expeditionNumber && details) {
+    throw new Error(`Mondial Relay a refusé la création (${details})`);
+  }
+  if (details) console.warn(`[mondial-relay] Avertissements pour ${orderId} : ${details}`);
 
   if (!expeditionNumber) {
     throw new Error(`Réponse Mondial Relay invalide : numéro d'expédition manquant. Réponse brute : ${xml.slice(0, 500)}`);
